@@ -2,76 +2,219 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Matrika Prasad Bhandari</title>
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Matrika Prasad Bhandari | Mathematics Educator</title>
 
-        body {
-            font-family: Arial, sans-serif;
-            background: #f4f7fb;
-            color: #222;
-        }
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
 
-        header {
-            background: #123c69;
-            color: white;
-            text-align: center;
-            padding: 55px 15px;
-        }
+body {
+    font-family: Arial, sans-serif;
+    background: #f5f7fb;
+    color: #243047;
+    line-height: 1.7;
+}
 
-        header h1 {
-            font-size: 30px;
-            margin-bottom: 12px;
-        }
+header {
+    background: linear-gradient(135deg, #071b38, #123c69);
+    color: white;
+    text-align: center;
+    padding: 35px 15px 45px;
+    border-bottom: 5px solid #d4ad55;
+}
 
-        nav {
-            background: #082747;
-            padding: 16px;
-            text-align: center;
-        }
+.logo {
+    width: 125px;
+    height: 125px;
+    object-fit: contain;
+    border-radius: 50%;
+    border: 3px solid #d4ad55;
+    background: #071b38;
+    margin-bottom: 15px;
+}
 
-        nav a {
-            color: white;
-            text-decoration: none;
-            margin: 10px;
-            font-size: 15px;
-        }
+.profile {
+    width: 125px;
+    height: 125px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 4px solid #d4ad55;
+    margin: 15px auto;
+}
 
-        section {
-            background: white;
-            margin: 20px auto;
-            padding: 25px;
-            max-width: 900px;
-            border-radius: 12px;
-        }
+header h1 {
+    font-size: 30px;
+    margin: 8px 0;
+}
 
-        h2 {
-            color: #123c69;
-            margin-bottom: 15px;
-        }
+header p {
+    color: #f0d99f;
+}
 
-        footer {
-            background: #123c69;
-            color: white;
-            text-align: center;
-            padding: 25px;
-        }
-    </style>
+nav {
+    background: #071b38;
+    padding: 15px 8px;
+    text-align: center;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    border-bottom: 2px solid #d4ad55;
+}
+
+nav a {
+    display: inline-block;
+    color: white;
+    text-decoration: none;
+    margin: 5px 10px;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+nav a:hover {
+    color: #e6c16b;
+}
+
+.hero {
+    background: white;
+    text-align: center;
+    padding: 55px 20px;
+    border-bottom: 1px solid #e6eaf0;
+}
+
+.hero h2 {
+    color: #123c69;
+    font-size: 27px;
+    margin-bottom: 12px;
+}
+
+.hero p {
+    max-width: 700px;
+    margin: 10px auto;
+}
+
+.btn {
+    display: inline-block;
+    margin-top: 22px;
+    padding: 12px 25px;
+    background: #123c69;
+    color: white;
+    text-decoration: none;
+    border: 2px solid #d4ad55;
+    border-radius: 8px;
+    font-weight: bold;
+}
+
+.btn:hover {
+    background: #d4ad55;
+    color: #071b38;
+}
+
+section {
+    background: white;
+    max-width: 950px;
+    margin: 25px auto;
+    padding: 30px;
+    border-radius: 12px;
+    border-top: 4px solid #d4ad55;
+    box-shadow: 0 4px 18px rgba(7,27,56,0.07);
+}
+
+section h2 {
+    color: #123c69;
+    margin-bottom: 18px;
+    border-bottom: 2px solid #e7d29d;
+    padding-bottom: 8px;
+}
+
+section p {
+    margin-bottom: 12px;
+}
+
+section ul {
+    padding-left: 22px;
+}
+
+section li {
+    margin: 8px 0;
+}
+
+.social-links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    margin: 25px 0;
+}
+
+.social-links a {
+    color: white;
+    text-decoration: none;
+    padding: 11px 18px;
+    border-radius: 8px;
+    font-weight: bold;
+}
+
+.facebook { background: #1877F2; }
+.tiktok { background: #111; }
+.youtube { background: #e60000; }
+.email { background: #123c69; }
+
+.social-links a:hover {
+    opacity: 0.8;
+}
+
+footer {
+    background: #071b38;
+    color: white;
+    text-align: center;
+    padding: 28px 15px;
+    border-top: 4px solid #d4ad55;
+}
+
+footer p:last-child {
+    color: #e6c16b;
+    font-size: 13px;
+}
+
+@media (max-width: 600px) {
+    header h1 {
+        font-size: 23px;
+    }
+
+    nav a {
+        margin: 5px 6px;
+        font-size: 13px;
+    }
+
+    section {
+        margin: 15px 12px;
+        padding: 22px 18px;
+    }
+
+    .hero h2 {
+        font-size: 22px;
+    }
+}
+</style>
 </head>
+
 <body>
 
 <header>
-    <img src="matrika.jpg"
-alt="Matrika Prasad Bhandari"
-style="width:150px;height:150px;object-fit:cover;border-radius:50%;border:4px solid white;margin-bottom:20px;">
+    <img src="matrika-logo.png" alt="Matrika Logo" class="logo">
+
     <h1>Matrika Prasad Bhandari</h1>
-    <p>Mathematics Teacher | Mathematics Education</p>
+    <p>Mathematics Teacher | Mathematics Educator</p>
+
+    <img src="matrika.jpg"
+         alt="Matrika Prasad Bhandari"
+         class="profile">
 </header>
 
 <nav>
@@ -81,124 +224,91 @@ style="width:150px;height:150px;object-fit:cover;border-radius:50%;border:4px so
     <a href="#contact">Contact</a>
 </nav>
 
-<section id="home">
-  <h1>Matrika Prasad Bhandari</h1>
-
-  <h2>Mathematics Teacher | Mathematics Education</h2>
-
-  <p>
-    Welcome to my personal website.
-  </p>
-
-  <p>
-    I am a secondary-level Mathematics teacher passionate about
-    Mathematics teaching, educational technology, and meaningful
-    learning experiences for students.
-  </p>
-
-  <a href="#about" class="btn">Learn More About Me</a>
-</section>
+<div class="hero" id="home">
+    <h2>Welcome to My Personal Website</h2>
+    <p>
+        Exploring Mathematics, Inspiring Learning,
+        and Empowering Students.
+    </p>
+    <p>
+        I am a secondary-level Mathematics teacher passionate
+        about meaningful learning and educational technology.
+    </p>
+    <a href="#about" class="btn">Learn More About Me</a>
+</div>
 
 <section id="about">
-  <h2>About Me</h2>
-  <p>
-    I am a secondary-level Mathematics teacher at Shree Gokule Secondary School,
-    Mahabharat-1, Gokule, Kavre, Nepal. I am currently pursuing a Master's
-    degree in Mathematics Education.
-  </p>
-
-  <p>
-    I am passionate about Mathematics teaching, student-centered learning,
-    educational technology, and helping students develop strong mathematical
-    understanding and problem-solving skills.
-  </p>
-</section>
     <h2>About Me</h2>
-    <p>I am a secondary level Mathematics teacher at Shree Gokule Secondary School, Kavre, Nepal.</p>
-    <p>I am pursuing a Master's degree in Mathematics Education.</p>
+
+    <p>
+        I am a secondary-level Mathematics teacher at
+        Shree Gokule Secondary School, Mahabharat-1,
+        Gokule, Kavre, Nepal.
+    </p>
+
+    <p>
+        I am currently pursuing a Master's degree in
+        Mathematics Education.
+    </p>
+
+    <p>
+        I am passionate about Mathematics teaching,
+        student-centered learning, educational technology,
+        and helping students develop mathematical
+        understanding and problem-solving skills.
+    </p>
 </section>
 
 <section id="teaching">
-  <h2>Teaching & Mathematics Education</h2>
+    <h2>Teaching & Mathematics Education</h2>
 
-  <p>
-    I teach Mathematics at the secondary level and focus on making
-    Mathematics simple, practical, and understandable for every student.
-  </p>
+    <p>
+        I focus on making Mathematics simple, practical,
+        and understandable for every student.
+    </p>
 
-  <ul>
-    <li>Class 10 Compulsory Mathematics</li>
-    <li>Problem-solving and conceptual learning</li>
-    <li>ICT-supported Mathematics teaching</li>
-    <li>GeoGebra and Smart Board-based learning</li>
-    <li>Student-centered classroom activities</li>
-  </ul>
+    <ul>
+        <li>Class 10 Compulsory Mathematics</li>
+        <li>Problem-solving and conceptual learning</li>
+        <li>ICT-supported Mathematics teaching</li>
+        <li>GeoGebra and Smart Board-based learning</li>
+        <li>Student-centered classroom activities</li>
+    </ul>
 </section>
-
 
 <section id="contact">
-  <h2>Contact Me</h2>
+    <h2>Connect With Me</h2>
 
-<section id="contact">
-  <h2>Connect With Me</h2>
+    <p>
+        Let's connect through my social media platforms.
+        Feel free to follow me or send me an email.
+    </p>
 
-  <p>
-    Let's connect through my social media platforms.
-    Feel free to follow me or send me an email.
-  </p>
+    <div class="social-links">
+        <a class="facebook"
+           href="https://www.facebook.com/share/1E3FzVZbum/"
+           target="_blank">Facebook</a>
 
-  <div style="display:flex; flex-wrap:wrap; gap:15px; justify-content:center; margin:25px 0;">
+        <a class="tiktok"
+           href="https://www.tiktok.com/@matrikapdbhandari"
+           target="_blank">TikTok</a>
 
-    <a href="https://www.facebook.com/share/1E3FzVZbum/"
-       target="_blank"
-       style="background:#1877F2;color:white;padding:13px 20px;border-radius:10px;text-decoration:none;display:flex;align-items:center;gap:9px;font-weight:bold;">
-      <svg width="23" height="23" viewBox="0 0 24 24" fill="white">
-        <path d="M13.5 21v-8h2.7l.4-3.1h-3.1V8c0-.9.3-1.5 1.6-1.5h1.7V3.7c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2H7.3V13h2.8v8z"/>
-      </svg>
-      Facebook
-    </a>
+        <a class="youtube"
+           href="https://www.youtube.com/@matrikaprasadbhandari2189"
+           target="_blank">YouTube</a>
 
-    <a href="https://www.tiktok.com/@matrikapdbhandari"
-       target="_blank"
-       style="background:#111;color:white;padding:13px 20px;border-radius:10px;text-decoration:none;display:flex;align-items:center;gap:9px;font-weight:bold;">
-      <svg width="23" height="23" viewBox="0 0 24 24" fill="white">
-        <path d="M19.6 7.2a6.2 6.2 0 0 1-4.1-2V15a5.6 5.6 0 1 1-5.6-5.6c.4 0 .8 0 1.2.1v3.1a2.6 2.6 0 1 0 1.5 2.4V2h3.1a6.1 6.1 0 0 0 3.9 3.8z"/>
-      </svg>
-      TikTok
-    </a>
+        <a class="email"
+           href="mailto:mprasadbhandari@gmail.com">Email</a>
+    </div>
 
-    <a href="https://www.youtube.com/@matrikaprasadbhandari2189"
-       target="_blank"
-       style="background:#FF0000;color:white;padding:13px 20px;border-radius:10px;text-decoration:none;display:flex;align-items:center;gap:9px;font-weight:bold;">
-      <svg width="25" height="23" viewBox="0 0 24 24" fill="white">
-        <path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6z"/>
-      </svg>
-      YouTube
-    </a>
-
-    <a href="mailto:mprasadbhandari@gmail.com"
-       style="background:#555;color:white;padding:13px 20px;border-radius:10px;text-decoration:none;display:flex;align-items:center;gap:9px;font-weight:bold;">
-      <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
-        <rect x="2" y="4" width="20" height="16" rx="2"/>
-        <path d="m3 6 9 7 9-7"/>
-      </svg>
-      Email
-    </a>
-
-  </div>
-
-  <p><strong>School:</strong> Shree Gokule Secondary School</p>
-  <p><strong>Location:</strong> Mahabharat-1, Gokule, Kavre, Nepal</p>
-  <p><strong>Subject:</strong> Mathematics</p>
+    <p><strong>School:</strong> Shree Gokule Secondary School</p>
+    <p><strong>Location:</strong> Mahabharat-1, Gokule, Kavre, Nepal</p>
+    <p><strong>Subject:</strong> Mathematics</p>
 </section>
-
-    
-</section>
-    
 
 <footer>
     <p>© 2026 Matrika Prasad Bhandari</p>
-    <p>All Rights Reserved.</p>
+    <p>Mathematics Educator | All Rights Reserved</p>
 </footer>
 
 </body>
