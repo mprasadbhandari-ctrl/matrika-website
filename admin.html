@@ -270,6 +270,54 @@ document.getElementById("addLearningMaterial").onclick = async () => {
     alert("सामग्री थप्न सकिएन: " + error.message);
   }
 };
+  // गणित सामग्रीको सूची र हटाउने सुविधा
+const learningMaterialList = document.getElementById("learningMaterialList");
+
+onSnapshot(collection(db, "learningMaterials"), (snapshot) => {
+  learningMaterialList.replaceChildren();
+
+  if (snapshot.empty) {
+    learningMaterialList.textContent = "अहिलेसम्म सामग्री थपिएको छैन।";
+    return;
+  }
+
+  snapshot.forEach((item) => {
+    const data = item.data();
+
+    const card = document.createElement("div");
+    card.style.cssText = "background:#f2f4f8;padding:12px;margin:12px 0;border-radius:8px;";
+
+    const heading = document.createElement("h3");
+    heading.textContent = "कक्षा " + data.className + " - " + data.title;
+
+    const detail = document.createElement("p");
+    detail.textContent = "प्रकार: " + data.type;
+
+    const link = document.createElement("a");
+    link.href = data.url;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    link.textContent = "सामग्री खोल्नुहोस्";
+
+    const del = document.createElement("button");
+    del.textContent = "🗑️ सामग्री हटाउनुहोस्";
+    del.style.cssText = "background:#dc2626;color:white;padding:10px;border:0;border-radius:6px;margin-top:10px;";
+
+    del.onclick = async () => {
+      if (confirm("यो सामग्री हटाउने हो?")) {
+        try {
+          await deleteDoc(doc(db, "learningMaterials", item.id));
+          alert("सामग्री हटाइयो।");
+        } catch (error) {
+          alert("हटाउन सकिएन: " + error.message);
+        }
+      }
+    };
+
+    card.append(heading, detail, link, document.createElement("br"), del);
+    learningMaterialList.appendChild(card);
+  });
+});
 </script>
 
 <h2>📸 फोटो अपलोड गर्नुहोस्</h2>
