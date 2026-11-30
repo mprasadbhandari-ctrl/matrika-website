@@ -113,7 +113,41 @@ const loginMessage = document.getElementById("loginMessage");
 const noticeList = document.getElementById("noticeList");
 
 const photoList = document.getElementById("photoList");
+onSnapshot(collection(db, "gallery"), (snapshot) => {
+  photoList.replaceChildren();
 
+  if (snapshot.empty) {
+    photoList.textContent = "अहिलेसम्म फोटो अपलोड भएको छैन।";
+    return;
+  }
+
+  snapshot.forEach((item) => {
+    const data = item.data();
+
+    const card = document.createElement("div");
+    card.style.cssText = "background:#f2f4f8;padding:12px;margin:12px 0;border-radius:8px;";
+
+    const img = document.createElement("img");
+    img.src = data.imageUrl || "";
+    img.style.cssText = "width:100%;max-height:180px;object-fit:cover;";
+
+    const heading = document.createElement("h3");
+    heading.textContent = data.title || "मेरो फोटो";
+
+    const del = document.createElement("button");
+    del.textContent = "यो फोटो हटाउनुहोस्";
+
+    del.onclick = async () => {
+      if (confirm("यो फोटो Gallery बाट हटाउने हो?")) {
+        await deleteDoc(doc(db, "gallery", item.id));
+        alert("फोटो Gallery बाट हटाइयो।");
+      }
+    };
+
+    card.append(img, heading, del);
+    photoList.appendChild(card);
+  });
+});
 document.getElementById("loginBtn").onclick = async () => {
   try {
     await signInWithEmailAndPassword(
