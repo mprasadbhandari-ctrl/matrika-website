@@ -1,172 +1,206 @@
+
 <!DOCTYPE html>
 <html lang="ne">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>Admin Dashboard | Matrika Prasad Bhandari</title>
-
+<title>Matrika Website Admin</title>
 <style>
-*{
-  box-sizing:border-box;
+body {
+  font-family: Arial, sans-serif;
+  background: #f2f4f8;
+  margin: 0;
+  padding: 20px;
 }
-
-body{
-  margin:0;
-  font-family:Arial,sans-serif;
-  background:#f2f5f9;
-  color:#172b4d;
+.container {
+  max-width: 650px;
+  margin: 25px auto;
+  background: white;
+  padding: 22px;
+  border-radius: 12px;
+  box-shadow: 0 3px 12px #0002;
 }
-
-header{
-  background:#071b38;
-  color:white;
-  padding:25px 15px;
-  text-align:center;
+h2 { color: #102a43; }
+input, textarea, button {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px;
+  margin: 9px 0;
+  border-radius: 7px;
+  border: 1px solid #ccc;
+  font-size: 16px;
 }
-
-header h1{
-  margin:0;
+button {
+  background: #102a43;
+  color: white;
+  border: none;
+  cursor: pointer;
 }
-
-.container{
-  max-width:700px;
-  margin:auto;
-  padding:20px;
+.delete { background: #b42318; }
+.notice {
+  background: #f2f4f8;
+  padding: 13px;
+  margin: 12px 0;
+  border-radius: 8px;
 }
-
-.card{
-  background:white;
-  margin:15px 0;
-  padding:20px;
-  border-radius:15px;
-  box-shadow:0 3px 12px rgba(0,0,0,.10);
-}
-
-.card h2{
-  color:#123c69;
-}
-
-input, textarea{
-  width:100%;
-  padding:12px;
-  margin:8px 0;
-  border:1px solid #ccc;
-  border-radius:8px;
-  font-size:16px;
-}
-
-textarea{
-  height:120px;
-}
-
-button{
-  background:#123c69;
-  color:white;
-  border:none;
-  padding:12px 20px;
-  border-radius:8px;
-  font-size:16px;
-  cursor:pointer;
-}
-
-button:hover{
-  background:#071b38;
-}
-
-.notice{
-  background:#eef4fb;
-  padding:15px;
-  border-radius:10px;
-  margin-top:15px;
-}
-
-a{
-  text-decoration:none;
-}
-
-.website{
-  display:inline-block;
-  margin-top:10px;
-}
+.hidden { display: none; }
 </style>
 </head>
-
 <body>
 
-<header>
-  <h1>Admin Dashboard</h1>
-  <p>Matrika Prasad Bhandari</p>
-</header>
-
 <div class="container">
+<h2>Admin Login</h2>
 
-  <div class="card">
-    <h2>📝 नयाँ सूचना थप्नुहोस्</h2>
-
-    <input type="text" id="title"
-    placeholder="सूचनाको शीर्षक">
-
-    <textarea id="message"
-    placeholder="सूचनाको विवरण लेख्नुहोस्"></textarea>
-
-    <button onclick="addNotice()">
-      सूचना थप्नुहोस्
-    </button>
-
-    <div id="noticeArea"></div>
-  </div>
-
-  <div class="card">
-    <h2>🖼️ फोटो तथा सामग्री</h2>
-
-    <p>
-      यहाँबाट आफ्नो वेबसाइटका लागि फोटो,
-      PDF तथा अन्य सामग्री व्यवस्थापन गर्न सकिन्छ।
-    </p>
-  </div>
-
-  <div class="card">
-    <h2>🌐 आफ्नो वेबसाइट</h2>
-
-    <a href="index.html" class="website">
-      <button>वेबसाइट खोल्नुहोस्</button>
-    </a>
-  </div>
-
+<div id="loginBox">
+<input id="email" type="email"
+placeholder="Admin Email">
+<input id="password" type="password"
+placeholder="Password">
+<button id="loginBtn">Login</button>
+<p id="loginMessage"></p>
 </div>
 
-<script>
+<div id="adminBox" class="hidden">
+<h2>नयाँ सूचना थप्नुहोस्</h2>
+<input id="title" placeholder="सूचनाको शीर्षक">
+<textarea id="message" rows="4"
+placeholder="सूचनाको विवरण"></textarea>
+<button id="addBtn">सूचना प्रकाशित गर्नुहोस्</button>
 
-function addNotice(){
+<button id="logoutBtn">Logout</button>
 
-  let title =
-  document.getElementById("title").value;
+<h2>प्रकाशित सूचनाहरू</h2>
+<div id="noticeList">Loading...</div>
+</div>
+</div>
 
-  let message =
-  document.getElementById("message").value;
+<script type="module">
+import { initializeApp } from
+"https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
 
-  if(title==="" || message===""){
-    alert("शीर्षक र विवरण दुवै लेख्नुहोस्।");
+import {
+  getAuth, signInWithEmailAndPassword,
+  onAuthStateChanged, signOut
+} from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
+
+import {
+  getFirestore, collection, addDoc,
+  onSnapshot, deleteDoc, doc, serverTimestamp
+} from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyCgXOPBrNwFocuUIcEIqNZdjQAiH7XEvuA",
+  authDomain: "matrika-website-5f4a2.firebaseapp.com",
+  projectId: "matrika-website-5f4a2",
+  storageBucket: "matrika-website-5f4a2.firebasestorage.app",
+  messagingSenderId: "792111740954",
+  appId: "1:792111740954:web:27d507ef33d2479ce179a3",
+  measurementId: "G-18ZJGFPYY9"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+
+const loginBox = document.getElementById("loginBox");
+const adminBox = document.getElementById("adminBox");
+const loginMessage = document.getElementById("loginMessage");
+const noticeList = document.getElementById("noticeList");
+
+document.getElementById("loginBtn").onclick = async () => {
+  try {
+    await signInWithEmailAndPassword(
+      auth,
+      document.getElementById("email").value,
+      document.getElementById("password").value
+    );
+    loginMessage.textContent = "";
+  } catch (error) {
+    loginMessage.textContent = "Login भएन। Email र Password जाँच्नुहोस्।";
+  }
+};
+
+onAuthStateChanged(auth, user => {
+  if (user && user.email === "mprasadbhandari@gmail.com") {
+    loginBox.classList.add("hidden");
+    adminBox.classList.remove("hidden");
+  } else {
+    loginBox.classList.remove("hidden");
+    adminBox.classList.add("hidden");
+  }
+});
+
+document.getElementById("logoutBtn").onclick = () => signOut(auth);
+
+document.getElementById("addBtn").onclick = async () => {
+  const title = document.getElementById("title").value.trim();
+  const message = document.getElementById("message").value.trim();
+
+  if (!title || !message) {
+    alert("शीर्षक र विवरण दुवै भर्नुहोस्।");
     return;
   }
 
-  let area =
-  document.getElementById("noticeArea");
+  try {
+    await addDoc(collection(db, "notices"), {
+      title,
+      message,
+      createdAt: serverTimestamp()
+    });
 
-  area.innerHTML += `
-    <div class="notice">
-      <h3>${title}</h3>
-      <p>${message}</p>
-    </div>
-  `;
+    document.getElementById("title").value = "";
+    document.getElementById("message").value = "";
+    alert("सूचना सफलतापूर्वक प्रकाशित भयो।");
+  } catch (error) {
+    alert("सूचना प्रकाशित भएन। Database Rules जाँच्नुहोस्।");
+  }
+};
 
-  document.getElementById("title").value="";
-  document.getElementById("message").value="";
+onSnapshot(collection(db, "notices"), snapshot => {
+  noticeList.replaceChildren();
 
-}
+  if (snapshot.empty) {
+    noticeList.textContent = "अहिलेसम्म सूचना छैन।";
+    return;
+  }
 
+  const docs = snapshot.docs.slice().sort((a, b) => {
+    const ta = a.data().createdAt?.toMillis?.() || 0;
+    const tb = b.data().createdAt?.toMillis?.() || 0;
+    return tb - ta;
+  });
+
+  docs.forEach(item => {
+    const data = item.data();
+    const card = document.createElement("div");
+    card.className = "notice";
+
+    const heading = document.createElement("h3");
+    heading.textContent = data.title || "सूचना";
+
+    const paragraph = document.createElement("p");
+    paragraph.textContent = data.message || "";
+
+    const del = document.createElement("button");
+    del.className = "delete";
+    del.textContent = "यो सूचना हटाउनुहोस्";
+
+    del.onclick = async () => {
+      if (confirm("यो सूचना हटाउने हो?")) {
+        try {
+          await deleteDoc(doc(db, "notices", item.id));
+        } catch (error) {
+          alert("सूचना हटाउन सकिएन।");
+        }
+      }
+    };
+
+    card.append(heading, paragraph, del);
+    noticeList.appendChild(card);
+  });
+}, error => {
+  noticeList.textContent = "सूचना लोड हुन सकेन।";
+});
 </script>
-
 </body>
 </html>
