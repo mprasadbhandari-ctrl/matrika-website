@@ -1,14 +1,172 @@
 <!DOCTYPE html>
-<html>
+<html lang="ne">
 <head>
-<title>Admin Dashboard</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Admin Dashboard | Matrika Prasad Bhandari</title>
+
+<style>
+*{
+  box-sizing:border-box;
+}
+
+body{
+  margin:0;
+  font-family:Arial,sans-serif;
+  background:#f2f5f9;
+  color:#172b4d;
+}
+
+header{
+  background:#071b38;
+  color:white;
+  padding:25px 15px;
+  text-align:center;
+}
+
+header h1{
+  margin:0;
+}
+
+.container{
+  max-width:700px;
+  margin:auto;
+  padding:20px;
+}
+
+.card{
+  background:white;
+  margin:15px 0;
+  padding:20px;
+  border-radius:15px;
+  box-shadow:0 3px 12px rgba(0,0,0,.10);
+}
+
+.card h2{
+  color:#123c69;
+}
+
+input, textarea{
+  width:100%;
+  padding:12px;
+  margin:8px 0;
+  border:1px solid #ccc;
+  border-radius:8px;
+  font-size:16px;
+}
+
+textarea{
+  height:120px;
+}
+
+button{
+  background:#123c69;
+  color:white;
+  border:none;
+  padding:12px 20px;
+  border-radius:8px;
+  font-size:16px;
+  cursor:pointer;
+}
+
+button:hover{
+  background:#071b38;
+}
+
+.notice{
+  background:#eef4fb;
+  padding:15px;
+  border-radius:10px;
+  margin-top:15px;
+}
+
+a{
+  text-decoration:none;
+}
+
+.website{
+  display:inline-block;
+  margin-top:10px;
+}
+</style>
 </head>
+
 <body>
 
-<h1>Matrika Prasad Bhandari</h1>
-<h2>Admin Dashboard</h2>
+<header>
+  <h1>Admin Dashboard</h1>
+  <p>Matrika Prasad Bhandari</p>
+</header>
 
-<p>Welcome to Admin Dashboard</p>
+<div class="container">
+
+  <div class="card">
+    <h2>📝 नयाँ सूचना थप्नुहोस्</h2>
+
+    <input type="text" id="title"
+    placeholder="सूचनाको शीर्षक">
+
+    <textarea id="message"
+    placeholder="सूचनाको विवरण लेख्नुहोस्"></textarea>
+
+    <button onclick="addNotice()">
+      सूचना थप्नुहोस्
+    </button>
+
+    <div id="noticeArea"></div>
+  </div>
+
+  <div class="card">
+    <h2>🖼️ फोटो तथा सामग्री</h2>
+
+    <p>
+      यहाँबाट आफ्नो वेबसाइटका लागि फोटो,
+      PDF तथा अन्य सामग्री व्यवस्थापन गर्न सकिन्छ।
+    </p>
+  </div>
+
+  <div class="card">
+    <h2>🌐 आफ्नो वेबसाइट</h2>
+
+    <a href="index.html" class="website">
+      <button>वेबसाइट खोल्नुहोस्</button>
+    </a>
+  </div>
+
+</div>
+
+<script>
+
+function addNotice(){
+
+  let title =
+  document.getElementById("title").value;
+
+  let message =
+  document.getElementById("message").value;
+
+  if(title==="" || message===""){
+    alert("शीर्षक र विवरण दुवै लेख्नुहोस्।");
+    return;
+  }
+
+  let area =
+  document.getElementById("noticeArea");
+
+  area.innerHTML += `
+    <div class="notice">
+      <h3>${title}</h3>
+      <p>${message}</p>
+    </div>
+  `;
+
+  document.getElementById("title").value="";
+  document.getElementById("message").value="";
+
+}
+
+</script>
 
 </body>
 </html>
