@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ne">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Photo Gallery | Matrika Prasad Bhandari</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f4f6fa;
+  color: #172554;
+}
+header {
+  background: #10264b;
+  color: white;
+  text-align: center;
+  padding: 25px 10px;
+}
+header h1 { margin: 0; }
+.container {
+  padding: 20px;
+  max-width: 1000px;
+  margin: auto;
+}
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 15px;
+}
+.gallery img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  border-radius: 12px;
+  box-shadow: 0 3px 10px #0002;
+}
+a {
+  color: #b8860b;
+  text-decoration: none;
+}
+footer {
+  background: #10264b;
+  color: white;
+  text-align: center;
+  padding: 15px;
+  margin-top: 30px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>मेरो Photo Gallery</h1>
+  <p>Matrika Prasad Bhandari</p>
+</header>
+
+<div class="container">
+  <p><a href="index.html">← मुख्य पृष्ठमा फर्कनुहोस्</a></p>
+
+  <h2>📸 मेरा तस्बिरहरू</h2>
+
+  <div class="gallery">
+    <img src="matrika.jpg" alt="Matrika Prasad Bhandari">
+  </div>
+</div>
+
+<footer>
+  © 2026 Matrika Prasad Bhandari
+</footer>
+
+</body>
+</html>
