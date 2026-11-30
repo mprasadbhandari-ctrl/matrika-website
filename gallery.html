@@ -71,6 +71,19 @@ footer {
 <footer>
   © 2026 Matrika Prasad Bhandari
 </footer>
+<div id="photoViewer" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.9); z-index:9999; justify-content:center; align-items:center;" onclick="this.style.display='none'">
+  <span style="position:absolute; top:20px; right:25px; color:white; font-size:40px;">×</span>
+  <img id="largePhoto" style="max-width:95%; max-height:85%; object-fit:contain;">
+</div>
 
+<script>
+document.querySelectorAll('.gallery img').forEach(function(photo) {
+  photo.style.cursor = 'pointer';
+  photo.onclick = function() {
+    document.getElementById('largePhoto').src = this.src;
+    document.getElementById('photoViewer').style.display = 'flex';
+  };
+});
+</script>
 </body>
 </html>
