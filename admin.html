@@ -325,6 +325,43 @@ window.uploadPhoto = async function() {
 };
 </script>
   
-  
+  <hr>
+<h2>📚 गणित अध्ययन सामग्री व्यवस्थापन</h2>
+
+<select id="materialClass">
+  <option value="8">कक्षा ८</option>
+  <option value="9">कक्षा ९</option>
+  <option value="10">कक्षा १०</option>
+</select>
+
+<br><br>
+
+<input type="text" id="materialTitle"
+placeholder="सामग्रीको शीर्षक">
+
+<br><br>
+
+<select id="materialType">
+  <option value="Notes">Notes</option>
+  <option value="Formula">Formula</option>
+  <option value="PDF">PDF</option>
+  <option value="Video">Video</option>
+  <option value="Solution">Exercise Solution</option>
+  <option value="SEE">SEE Questions</option>
+</select>
+
+<br><br>
+
+<input type="url" id="materialURL"
+placeholder="PDF वा Video को Link">
+
+<br><br>
+
+<button onclick="addLearningMaterial()">
+सामग्री थप्नुहोस्
+</button>
+
+<h2>📋 थपिएका सामग्रीहरू</h2>
+<div id="learningMaterialList"></div>
 </body>
 </html>
