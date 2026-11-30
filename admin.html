@@ -298,7 +298,36 @@ onSnapshot(collection(db, "learningMaterials"), (snapshot) => {
     link.target = "_blank";
     link.rel = "noopener noreferrer";
     link.textContent = "सामग्री खोल्नुहोस्";
+const edit = document.createElement("button");
+edit.textContent = "✏️ सामग्री सम्पादन गर्नुहोस्";
+edit.style.cssText = "background:#2563eb;color:white;padding:10px;border:0;border-radius:6px;margin-right:8px;";
 
+edit.onclick = async () => {
+  const newTitle = prompt("नयाँ शीर्षक लेख्नुहोस्:", data.title);
+  if (newTitle === null) return;
+
+  const newUrl = prompt("नयाँ PDF वा सामग्री Link राख्नुहोस्:", data.url);
+  if (newUrl === null) return;
+
+  const newClass = prompt("कक्षा नम्बर लेख्नुहोस् (8, 9 वा 10):", data.className);
+  if (newClass === null) return;
+
+  if (!newTitle.trim() || !newUrl.trim() || !["8", "9", "10"].includes(newClass.trim())) {
+    alert("शीर्षक, Link र सही कक्षा नम्बर राख्नुहोस्।");
+    return;
+  }
+
+  try {
+    await updateDoc(doc(db, "learningMaterials", item.id), {
+      title: newTitle.trim(),
+      url: newUrl.trim(),
+      className: newClass.trim()
+    });
+    alert("सामग्री सफलतापूर्वक सच्याइयो।");
+  } catch (error) {
+    alert("सच्याउन सकिएन: " + error.message);
+  }
+};
     const del = document.createElement("button");
     del.textContent = "🗑️ सामग्री हटाउनुहोस्";
     del.style.cssText = "background:#dc2626;color:white;padding:10px;border:0;border-radius:6px;margin-top:10px;";
