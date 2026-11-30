@@ -142,5 +142,75 @@ function filterPhotos(category) {
   });
 }
 </script>
+
+<script type="module">
+import { initializeApp, getApp, getApps } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
+
+import {
+  getFirestore,
+  collection,
+  onSnapshot
+} from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyCgXOPBrNwFocuUIcEIqNZdjQAiH7XEvuA",
+  authDomain: "matrika-website-5f4a2.firebaseapp.com",
+  projectId: "matrika-website-5f4a2",
+  storageBucket: "matrika-website-5f4a2.firebasestorage.app",
+  messagingSenderId: "792111740954",
+  appId: "1:792111740954:web:27d507ef33d2479ce179a3",
+  measurementId: "G-18ZJGFPYY9"
+};
+
+const app = getApps().length ? getApp() : initializeApp(firebaseConfig);
+const db = getFirestore(app);
+
+const gallery = document.querySelector(".gallery");
+
+if (gallery) {
+  onSnapshot(collection(db, "gallery"), (snapshot) => {
+    gallery.querySelectorAll(".cloudinary-photo").forEach(photo => photo.remove());
+
+    snapshot.forEach((doc) => {
+      const photo = doc.data();
+
+      if (!photo.imageUrl ||
+          !photo.imageUrl.includes("res.cloudinary.com")) {
+        return;
+      }
+
+      const item = document.createElement("div");
+      item.className = "photo-item cloudinary-photo";
+      item.dataset.category = photo.category || "personal";
+
+      const img = document.createElement("img");
+      img.src = photo.imageUrl;
+      img.alt = photo.title || "Gallery Photo";
+      img.loading = "lazy";
+
+      const heading = document.createElement("h3");
+      heading.textContent = photo.title || "मेरो फोटो";
+
+      const description = document.createElement("p");
+      description.textContent = photo.description || "";
+
+      item.appendChild(img);
+      item.appendChild(heading);
+      item.appendChild(description);
+
+      gallery.appendChild(item);
+
+      img.style.cursor = "pointer";
+      img.onclick = function() {
+        document.getElementById("largePhoto").src = this.src;
+        document.getElementById("photoViewer").style.display = "flex";
+      };
+    });
+  }, (error) => {
+    console.error("Gallery error:", error);
+  });
+}
+</script>
+  
 </body>
 </html>
