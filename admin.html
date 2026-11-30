@@ -224,22 +224,34 @@ onSnapshot(collection(db, "notices"), snapshot => {
 
 <button onclick="uploadPhoto()">फोटो अपलोड गर्नुहोस्</button>
   
-<script>
-async function uploadPhoto() {
+
+<script type="module">
+import { getApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
+
+import {
+  getFirestore,
+  collection,
+  addDoc,
+  serverTimestamp
+} from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
+
+const db = getFirestore(getApp());
+
+window.uploadPhoto = async function() {
   const file = document.getElementById("photoFile").files[0];
-  const title = document.getElementById("photoTitle").value;
+  const title = document.getElementById("photoTitle").value.trim();
   const category = document.getElementById("photoCategory").value;
 
-  if (!file) {
-    alert("कृपया फोटो छान्नुहोस्।");
+  if (!file || !title) {
+    alert("फोटो छान्नुहोस् र शीर्षक लेख्नुहोस्।");
     return;
   }
 
-  const data = new FormData();
-  data.append("file", file);
-  data.append("upload_preset", "matrika_gallery");
-
   try {
+    const data = new FormData();
+    data.append("file", file);
+    data.append("upload_preset", "matrika_gallery");
+
     const response = await fetch(
       "https://api.cloudinary.com/v1_1/mj1mzofs/image/upload",
       { method: "POST", body: data }
@@ -251,14 +263,24 @@ async function uploadPhoto() {
       throw new Error(result.error?.message || "Upload failed");
     }
 
-    alert("फोटो Cloudinary मा अपलोड भयो!");
-    console.log(result.secure_url, title, category);
+    await addDoc(collection(db, "gallery"), {
+      title: title,
+      description: "",
+      category: category,
+      imageUrl: result.secure_url,
+      createdAt: serverTimestamp()
+    });
+
+    alert("फोटो सफलतापूर्वक अपलोड भयो र सुरक्षित भयो!");
+    document.getElementById("photoFile").value = "";
+    document.getElementById("photoTitle").value = "";
 
   } catch (error) {
-    alert("अपलोड हुन सकेन: " + error.message);
+    alert("समस्या आयो: " + error.message);
   }
-}
+};
 </script>
+  
   
 </body>
 </html>
