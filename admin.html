@@ -242,6 +242,34 @@ onSnapshot(collection(db, "notices"), snapshot => {
 }, error => {
   noticeList.textContent = "सूचना लोड हुन सकेन।";
 });
+// गणित सामग्री थप्ने सुविधा
+document.getElementById("addLearningMaterial").onclick = async () => {
+  const className = document.getElementById("materialClass").value;
+  const title = document.getElementById("materialTitle").value.trim();
+  const type = document.getElementById("materialType").value;
+  const url = document.getElementById("materialURL").value.trim();
+
+  if (!title || !url) {
+    alert("शीर्षक र Link भर्नुहोस्।");
+    return;
+  }
+
+  try {
+    await addDoc(collection(db, "learningMaterials"), {
+      className,
+      title,
+      type,
+      url,
+      createdAt: serverTimestamp()
+    });
+
+    document.getElementById("materialTitle").value = "";
+    document.getElementById("materialURL").value = "";
+    alert("गणित सामग्री सफलतापूर्वक थपियो।");
+  } catch (error) {
+    alert("सामग्री थप्न सकिएन: " + error.message);
+  }
+};
 </script>
 
 <h2>📸 फोटो अपलोड गर्नुहोस्</h2>
