@@ -341,15 +341,10 @@ footer p:last-child {
 </section>
 
 <section id="notices">
-    <h2>📝 नवीनतम सूचना</h2>
-
-    <div class="notice-card">
-        <h3>मेरो पहिलो सूचना</h3>
-
-        <p>
-            यो मेरो वेबसाइटको पहिलो सूचना हो।
-        </p>
-    </div>
+  <h2>📝 नवीनतम सूचना</h2>
+  <div id="publicNoticeList">
+    <p>सूचना लोड हुँदैछ...</p>
+  </div>
 </section>
 
 <section id="contact">
@@ -386,6 +381,56 @@ footer p:last-child {
     <p>© 2026 Matrika Prasad Bhandari</p>
     <p>Mathematics Educator | All Rights Reserved</p>
 </footer>
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
+import { getFirestore, collection, onSnapshot } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
 
+const firebaseConfig = {
+  apiKey: "AIzaSyCgXOPBrNwFocuUIcEIqNZdjQAiH7XEvuA",
+  authDomain: "matrika-website-5f4a2.firebaseapp.com",
+  projectId: "matrika-website-5f4a2",
+  storageBucket: "matrika-website-5f4a2.firebasestorage.app",
+  messagingSenderId: "792111740954",
+  appId: "1:792111740954:web:27d507ef33d2479ce179a3",
+  measurementId: "G-18ZJGFPYY9"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+const publicNoticeList = document.getElementById("publicNoticeList");
+
+onSnapshot(collection(db, "notices"), (snapshot) => {
+  publicNoticeList.replaceChildren();
+
+  if (snapshot.empty) {
+    publicNoticeList.textContent = "अहिलेसम्म कुनै सूचना प्रकाशित गरिएको छैन।";
+    return;
+  }
+
+  const items = snapshot.docs.sort((a, b) => {
+    const ta = a.data().createdAt?.toMillis?.() || 0;
+    const tb = b.data().createdAt?.toMillis?.() || 0;
+    return tb - ta;
+  });
+
+  items.forEach((item) => {
+    const data = item.data();
+    const card = document.createElement("div");
+    card.className = "notice-card";
+
+    const heading = document.createElement("h3");
+    heading.textContent = data.title || "सूचना";
+
+    const paragraph = document.createElement("p");
+    paragraph.textContent = data.message || "";
+
+    card.append(heading, paragraph);
+    publicNoticeList.appendChild(card);
+  });
+}, (error) => {
+  publicNoticeList.textContent = "सूचना लोड हुन सकेन।";
+  console.error(error);
+});
+</script>
 </body>
 </html>
