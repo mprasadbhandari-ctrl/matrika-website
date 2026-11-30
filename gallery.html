@@ -1,81 +1,224 @@
+
 <!DOCTYPE html>
 <html lang="ne">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <title>Photo Gallery | Matrika Prasad Bhandari</title>
+<meta name="description" content="Matrika Prasad Bhandari - Personal and Educational Photo Gallery">
 
 <style>
+* {
+  box-sizing: border-box;
+}
+
 body {
   margin: 0;
   font-family: Arial, sans-serif;
-  background: #f4f6fa;
+  background: #f1f5f9;
   color: #172554;
 }
+
 header {
-  background: #10264b;
+  background: linear-gradient(135deg, #10264b, #1e40af);
   color: white;
   text-align: center;
-  padding: 25px 10px;
+  padding: 38px 15px;
 }
-header h1 { margin: 0; }
+
+header h1 {
+  margin: 0 0 10px;
+  font-size: 30px;
+}
+
+header p {
+  margin: 7px 0;
+  font-size: 16px;
+}
+
+nav {
+  background: #0b1933;
+  text-align: center;
+  padding: 14px 8px;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  margin: 0 12px;
+  font-weight: bold;
+}
+
 .container {
-  padding: 20px;
-  max-width: 1000px;
+  max-width: 1100px;
   margin: auto;
+  padding: 25px 15px;
 }
-.gallery {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 15px;
-}
-.gallery img {
-  width: 100%;
-  height: 220px;
-  object-fit: cover;
-  border-radius: 12px;
-  box-shadow: 0 3px 10px #0002;
-}
-a {
+
+.back-link {
   color: #b8860b;
   text-decoration: none;
+  font-weight: bold;
 }
-footer {
+
+.section-title {
+  text-align: center;
+  margin: 25px 0;
+}
+
+.section-title h2 {
+  font-size: 27px;
+  color: #10264b;
+  margin-bottom: 8px;
+}
+
+.section-title p {
+  color: #64748b;
+}
+
+.category-buttons {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 25px 0 30px;
+}
+
+.category-buttons button {
   background: #10264b;
   color: white;
-  text-align: center;
-  padding: 15px;
-  margin-top: 30px;
+  border: none;
+  padding: 11px 18px;
+  border-radius: 25px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: 0.3s;
 }
+
+.category-buttons button:hover,
+.category-buttons button.active {
+  background: #b8860b;
+}
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 22px;
+}
+
 .photo-item {
   background: white;
   padding: 12px;
-  border-radius: 15px;
-  box-shadow: 0 4px 15px rgba(0,0,0,0.12);
+  border-radius: 18px;
+  box-shadow: 0 5px 20px #0002;
   text-align: center;
   overflow: hidden;
+  transition: 0.3s;
+}
+
+.photo-item:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 25px #0003;
 }
 
 .photo-item img {
   width: 100%;
-  height: 230px;
+  height: 240px;
   object-fit: cover;
-  border-radius: 10px;
-  transition: transform 0.3s;
-}
-
-.photo-item img:hover {
-  transform: scale(1.04);
+  border-radius: 13px;
+  cursor: pointer;
 }
 
 .photo-item h3 {
   color: #10264b;
-  margin: 12px 0 5px;
+  margin: 14px 0 6px;
+  font-size: 18px;
 }
 
 .photo-item p {
-  color: #666;
+  color: #64748b;
   font-size: 14px;
+}
+
+#emptyMessage {
+  display: none;
+  text-align: center;
+  color: #64748b;
+  padding: 25px;
+}
+
+footer {
+  background: #10264b;
+  color: white;
+  text-align: center;
+  padding: 22px;
+  margin-top: 40px;
+}
+
+/* Large Photo Viewer */
+#photoViewer {
+  display: none;
+  position: fixed;
+  z-index: 9999;
+  inset: 0;
+  background: rgba(0,0,0,0.94);
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+#largePhoto {
+  max-width: 95%;
+  max-height: 85vh;
+  object-fit: contain;
+  border-radius: 10px;
+}
+
+#closeViewer {
+  position: absolute;
+  top: 12px;
+  right: 25px;
+  color: white;
+  font-size: 42px;
+  cursor: pointer;
+}
+
+@media (max-width: 600px) {
+  header h1 {
+    font-size: 23px;
+  }
+
+  .gallery {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .photo-item {
+    padding: 8px;
+  }
+
+  .photo-item img {
+    height: 160px;
+  }
+
+  .photo-item h3 {
+    font-size: 14px;
+  }
+
+  .photo-item p {
+    font-size: 12px;
+  }
+
+  nav a {
+    margin: 0 7px;
+    font-size: 13px;
+  }
+
+  .category-buttons button {
+    padding: 9px 13px;
+    font-size: 12px;
+  }
 }
 </style>
 </head>
@@ -83,68 +226,169 @@ footer {
 <body>
 
 <header>
-  <h1>मेरो Photo Gallery</h1>
-  <p>Matrika Prasad Bhandari</p>
+  <h1>📸 Matrika Prasad Bhandari</h1>
+  <p>मेरो Photo Gallery</p>
+  <p>गणित शिक्षक | शिक्षा | अनुभव | सम्झनाहरू</p>
 </header>
 
-<div class="container">
-  <p><a href="index.html">← मुख्य पृष्ठमा फर्कनुहोस्</a></p>
+<nav>
+  <a href="index.html">Home</a>
+  <a href="gallery.html">Gallery</a>
+</nav>
 
-  <h2>📸 मेरा तस्बिरहरू</h2>
-<div class="category-buttons">
-  <button onclick="filterPhotos('all')">सबै फोटो</button>
-  <button onclick="filterPhotos('personal')">व्यक्तिगत फोटो</button>
-  <button onclick="filterPhotos('school')">विद्यालयका कार्यक्रम</button>
-  <button onclick="filterPhotos('teaching')">गणित शिक्षण</button>
-  <button onclick="filterPhotos('tour')">शैक्षिक भ्रमण</button>
-</div>
-  <div class="gallery">
-    <div class="photo-item" data-category="personal">
-  <img src="IMG_20261118_140201.jpg" alt="मेरो फोटो">
-  <h3>मेरो विशेष क्षण</h3>
-  <p>मिति: २०८३ मंसिर</p>
-    </div>
-    <div class="photo-item" data-category="personal">
-  <img src="matrika.jpg" alt="Matrika Prasad Bhandari">
-  <h3>Matrika Prasad Bhandari</h3>
-  <p>गणित शिक्षक | नेपाल</p>
-    </div>
+<div class="container">
+
+  <a class="back-link" href="index.html">
+    ← मुख्य पृष्ठमा फर्कनुहोस्
+  </a>
+
+  <div class="section-title">
+    <h2>📸 मेरा तस्बिरहरू</h2>
+    <p>मेरा विशेष क्षण तथा शैक्षिक गतिविधिहरू</p>
   </div>
+
+  <div class="category-buttons">
+    <button class="active" onclick="filterPhotos('all', this)">
+      सबै फोटो
+    </button>
+
+    <button onclick="filterPhotos('personal', this)">
+      व्यक्तिगत फोटो
+    </button>
+
+    <button onclick="filterPhotos('school', this)">
+      विद्यालयका कार्यक्रम
+    </button>
+
+    <button onclick="filterPhotos('teaching', this)">
+      गणित शिक्षण
+    </button>
+
+    <button onclick="filterPhotos('tour', this)">
+      शैक्षिक भ्रमण
+    </button>
+  </div>
+
+  <div class="gallery">
+
+    <!-- पुरानो फोटो १ -->
+    <div class="photo-item" data-category="personal">
+      <img
+        src="IMG_20261118_140201.jpg"
+        alt="मेरो विशेष क्षण"
+        onclick="openPhoto(this.src)"
+      >
+      <h3>मेरो विशेष क्षण</h3>
+      <p>व्यक्तिगत फोटो</p>
+    </div>
+
+    <!-- पुरानो फोटो २ -->
+    <div class="photo-item" data-category="personal">
+      <img
+        src="matrika.jpg"
+        alt="Matrika Prasad Bhandari"
+        onclick="openPhoto(this.src)"
+      >
+      <h3>Matrika Prasad Bhandari</h3>
+      <p>गणित शिक्षक | नेपाल</p>
+    </div>
+
+  </div>
+
+  <p id="emptyMessage">
+    यस Category मा फोटो उपलब्ध छैन।
+  </p>
+
+</div>
+
+<!-- Photo Viewer -->
+<div id="photoViewer" onclick="closePhoto()">
+  <span id="closeViewer">&times;</span>
+  <img id="largePhoto" src="" alt="Large Photo"
+       onclick="event.stopPropagation()">
 </div>
 
 <footer>
-  © 2026 Matrika Prasad Bhandari
+  <p>© 2026 Matrika Prasad Bhandari</p>
+  <p>All Rights Reserved.</p>
 </footer>
-<div id="photoViewer" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.9); z-index:9999; justify-content:center; align-items:center;" onclick="this.style.display='none'">
-  <span style="position:absolute; top:20px; right:25px; color:white; font-size:40px;">×</span>
-  <img id="largePhoto" style="max-width:95%; max-height:85%; object-fit:contain;">
-</div>
 
+<!-- Gallery Functions -->
 <script>
-document.querySelectorAll('.gallery img').forEach(function(photo) {
-  photo.style.cursor = 'pointer';
-  photo.onclick = function() {
-    document.getElementById('largePhoto').src = this.src;
-    document.getElementById('photoViewer').style.display = 'flex';
-  };
-});
-</script>
-<script>
-function filterPhotos(category) {
-  const photos = document.querySelectorAll('.photo-item');
+
+let currentCategory = "all";
+
+window.filterPhotos = function(category, button) {
+
+  currentCategory = category;
+
+  const photos = document.querySelectorAll(".photo-item");
+  let visible = 0;
 
   photos.forEach(photo => {
-    if (category === 'all' || photo.dataset.category === category) {
-      photo.style.display = 'block';
+
+    if (
+      category === "all" ||
+      photo.dataset.category === category
+    ) {
+      photo.style.display = "block";
+      visible++;
     } else {
-      photo.style.display = 'none';
+      photo.style.display = "none";
     }
+
   });
-}
+
+  document.querySelectorAll(".category-buttons button")
+    .forEach(btn => btn.classList.remove("active"));
+
+  if (button) {
+    button.classList.add("active");
+  } else {
+    const activeButton = document.querySelector(
+      ".category-buttons button.active"
+    );
+    if (activeButton) activeButton.classList.add("active");
+  }
+
+  document.getElementById("emptyMessage").style.display =
+    visible === 0 ? "block" : "none";
+};
+
+window.applyGalleryFilter = function() {
+
+  const buttons = document.querySelectorAll(
+    ".category-buttons button"
+  );
+
+  const activeButton = Array.from(buttons).find(button =>
+    button.getAttribute("onclick").includes(
+      "'" + currentCategory + "'"
+    )
+  );
+
+  window.filterPhotos(currentCategory, activeButton);
+};
+
+window.openPhoto = function(src) {
+  document.getElementById("largePhoto").src = src;
+  document.getElementById("photoViewer").style.display = "flex";
+};
+
+window.closePhoto = function() {
+  document.getElementById("photoViewer").style.display = "none";
+};
+
 </script>
 
+<!-- Firebase Gallery -->
 <script type="module">
-import { initializeApp, getApp, getApps } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
+
+import {
+  initializeApp,
+  getApp,
+  getApps
+} from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
 
 import {
   getFirestore,
@@ -162,55 +406,80 @@ const firebaseConfig = {
   measurementId: "G-18ZJGFPYY9"
 };
 
-const app = getApps().length ? getApp() : initializeApp(firebaseConfig);
+const app = getApps().length
+  ? getApp()
+  : initializeApp(firebaseConfig);
+
 const db = getFirestore(app);
 
 const gallery = document.querySelector(".gallery");
 
 if (gallery) {
-  onSnapshot(collection(db, "gallery"), (snapshot) => {
-    gallery.querySelectorAll(".cloudinary-photo").forEach(photo => photo.remove());
 
-    snapshot.forEach((doc) => {
-      const photo = doc.data();
+  onSnapshot(
+    collection(db, "gallery"),
 
-      if (!photo.imageUrl ||
-          !photo.imageUrl.includes("res.cloudinary.com")) {
-        return;
-      }
+    (snapshot) => {
 
-      const item = document.createElement("div");
-      item.className = "photo-item cloudinary-photo";
-      item.dataset.category = photo.category || "personal";
+      gallery.querySelectorAll(".cloudinary-photo")
+        .forEach(photo => photo.remove());
 
-      const img = document.createElement("img");
-      img.src = photo.imageUrl;
-      img.alt = photo.title || "Gallery Photo";
-      img.loading = "lazy";
+      snapshot.forEach((document) => {
 
-      const heading = document.createElement("h3");
-      heading.textContent = photo.title || "मेरो फोटो";
+        const photo = document.data();
 
-      const description = document.createElement("p");
-      description.textContent = photo.description || "";
+        if (
+          !photo.imageUrl ||
+          !photo.imageUrl.includes("res.cloudinary.com")
+        ) {
+          return;
+        }
 
-      item.appendChild(img);
-      item.appendChild(heading);
-      item.appendChild(description);
+        const item = document.createElement("div");
 
-      gallery.appendChild(item);
+        item.className = "photo-item cloudinary-photo";
+        item.dataset.category = photo.category || "personal";
 
-      img.style.cursor = "pointer";
-      img.onclick = function() {
-        document.getElementById("largePhoto").src = this.src;
-        document.getElementById("photoViewer").style.display = "flex";
-      };
-    });
-  }, (error) => {
-    console.error("Gallery error:", error);
-  });
+        const img = document.createElement("img");
+
+        img.src = photo.imageUrl;
+        img.alt = photo.title || "Gallery Photo";
+        img.loading = "lazy";
+
+        img.onclick = function() {
+          window.openPhoto(this.src);
+        };
+
+        const heading = document.createElement("h3");
+        heading.textContent = photo.title || "मेरो फोटो";
+
+        const description = document.createElement("p");
+        description.textContent = photo.description || "";
+
+        item.appendChild(img);
+        item.appendChild(heading);
+        item.appendChild(description);
+
+        gallery.appendChild(item);
+
+      });
+
+      window.applyGalleryFilter();
+
+    },
+
+    (error) => {
+      console.error("Gallery error:", error);
+      document.getElementById("emptyMessage").textContent =
+        "फोटो लोड हुन सकेन। कृपया पछि प्रयास गर्नुहोस्।";
+      document.getElementById("emptyMessage").style.display = "block";
+    }
+
+  );
+
 }
+
 </script>
-  
+
 </body>
 </html>
