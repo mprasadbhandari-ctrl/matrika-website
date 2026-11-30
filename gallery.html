@@ -91,14 +91,20 @@ footer {
   <p><a href="index.html">← मुख्य पृष्ठमा फर्कनुहोस्</a></p>
 
   <h2>📸 मेरा तस्बिरहरू</h2>
-
+<div class="category-buttons">
+  <button onclick="filterPhotos('all')">सबै फोटो</button>
+  <button onclick="filterPhotos('personal')">व्यक्तिगत फोटो</button>
+  <button onclick="filterPhotos('school')">विद्यालयका कार्यक्रम</button>
+  <button onclick="filterPhotos('teaching')">गणित शिक्षण</button>
+  <button onclick="filterPhotos('tour')">शैक्षिक भ्रमण</button>
+</div>
   <div class="gallery">
-    <div class="photo-item">
+    <div class="photo-item" data-category="personal">
   <img src="IMG_20261118_140201.jpg" alt="मेरो फोटो">
   <h3>मेरो विशेष क्षण</h3>
   <p>मिति: २०८३ मंसिर</p>
     </div>
-    <div class="photo-item">
+    <div class="photo-item" data-category="personal">
   <img src="matrika.jpg" alt="Matrika Prasad Bhandari">
   <h3>Matrika Prasad Bhandari</h3>
   <p>गणित शिक्षक | नेपाल</p>
@@ -122,6 +128,19 @@ document.querySelectorAll('.gallery img').forEach(function(photo) {
     document.getElementById('photoViewer').style.display = 'flex';
   };
 });
+</script>
+<script>
+function filterPhotos(category) {
+  const photos = document.querySelectorAll('.photo-item');
+
+  photos.forEach(photo => {
+    if (category === 'all' || photo.dataset.category === category) {
+      photo.style.display = 'block';
+    } else {
+      photo.style.display = 'none';
+    }
+  });
+}
 </script>
 </body>
 </html>
