@@ -202,5 +202,27 @@ onSnapshot(collection(db, "notices"), snapshot => {
   noticeList.textContent = "सूचना लोड हुन सकेन।";
 });
 </script>
+
+<h2>📸 फोटो अपलोड गर्नुहोस्</h2>
+
+<input type="file" id="photoFile" accept="image/*">
+
+<br><br>
+
+<input type="text" id="photoTitle" placeholder="फोटोको शीर्षक">
+
+<br><br>
+
+<select id="photoCategory">
+  <option value="personal">व्यक्तिगत फोटो</option>
+  <option value="school">विद्यालयका कार्यक्रम</option>
+  <option value="teaching">गणित शिक्षण</option>
+  <option value="tour">शैक्षिक भ्रमण</option>
+</select>
+
+<br><br>
+
+<button onclick="uploadPhoto()">फोटो अपलोड गर्नुहोस्</button>
+  
 </body>
 </html>
