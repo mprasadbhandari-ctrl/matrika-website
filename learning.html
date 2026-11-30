@@ -212,6 +212,56 @@ footer {
   <p>© 2026 Matrika Prasad Bhandari</p>
   <p>Mathematics Education | Nepal</p>
 </footer>
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
 
+import {
+  getFirestore,
+  collection,
+  onSnapshot
+} from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyCgXOPBrNwFocuUIcEIqNZdjQAiH7XEvuA",
+  authDomain: "matrika-website-5f4a2.firebaseapp.com",
+  projectId: "matrika-website-5f4a2",
+  storageBucket: "matrika-website-5f4a2.firebasestorage.app",
+  messagingSenderId: "792111740954",
+  appId: "1:792111740954:web:27d507ef33d2479ce179a3",
+  measurementId: "G-18ZJGFPYY9"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+
+onSnapshot(collection(db, "learningMaterials"), (snapshot) => {
+
+  document.querySelectorAll(".dynamic-materials").forEach(el => el.remove());
+
+  snapshot.forEach((item) => {
+    const data = item.data();
+    const section = document.getElementById("class" + data.className);
+
+    if (!section) return;
+
+    const resource = document.createElement("div");
+    resource.className = "resource dynamic-materials";
+
+    const heading = document.createElement("strong");
+    heading.textContent = data.type + " : " + data.title;
+
+    const link = document.createElement("a");
+    link.href = data.url;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    link.textContent = " सामग्री खोल्नुहोस्";
+    link.style.marginLeft = "10px";
+
+    resource.append(heading, link);
+    section.appendChild(resource);
+  });
+
+});
+</script>
 </body>
 </html>
