@@ -336,12 +336,35 @@ onSnapshot(collection(db, "learningMaterials"), (snapshot) => {
 
   snapshot.forEach((item) => {
     const data = item.data();
-    const section = document.getElementById("class" + data.className);
 
+    const section = document.getElementById("class" + data.className);
     if (!section) return;
 
+    const chapterNumber = String(data.chapter || "1");
+
+    const chapterCards = section.querySelectorAll(".resource");
+    let chapterCard = null;
+
+    chapterCards.forEach(card => {
+      const heading = card.querySelector("h3");
+
+      if (heading && heading.textContent.trim().startsWith("Chapter " + chapterNumber + " ")) {
+        chapterCard = card;
+      }
+    });
+
+    if (!chapterCard) {
+      chapterCard = document.createElement("div");
+      chapterCard.className = "resource";
+      const chapterHeading = document.createElement("h3");
+      chapterHeading.textContent = "Chapter " + chapterNumber;
+      chapterCard.appendChild(chapterHeading);
+      section.appendChild(chapterCard);
+    }
+
     const resource = document.createElement("div");
-    resource.className = "resource dynamic-materials";
+    resource.className = "dynamic-materials";
+    resource.style.marginTop = "10px";
 
     const heading = document.createElement("strong");
     heading.textContent = data.type + " : " + data.title;
@@ -354,7 +377,7 @@ onSnapshot(collection(db, "learningMaterials"), (snapshot) => {
     link.style.marginLeft = "10px";
 
     resource.append(heading, link);
-    section.appendChild(resource);
+    chapterCard.appendChild(resource);
   });
 
 });
