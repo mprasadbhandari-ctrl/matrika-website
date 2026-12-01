@@ -241,6 +241,7 @@ document.getElementById("addLearningMaterial").onclick = async () => {
   const className = document.getElementById("materialClass").value;
   const title = document.getElementById("materialTitle").value.trim();
   const type = document.getElementById("materialType").value;
+  const chapter = document.getElementById("materialChapter").value;
   const url = document.getElementById("materialURL").value.trim();
 
   if (!title || !url) {
