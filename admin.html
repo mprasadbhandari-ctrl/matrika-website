@@ -288,7 +288,7 @@ onSnapshot(collection(db, "learningMaterials"), (snapshot) => {
     heading.textContent = "कक्षा " + data.className + " - " + data.title;
 
     const detail = document.createElement("p");
-    detail.textContent = "प्रकार: " + data.type;
+    detail.textContent = "Chapter " + data.chapter + " | प्रकार: " + data.type;
 
     const link = document.createElement("a");
     link.href = data.url;
