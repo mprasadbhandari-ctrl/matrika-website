@@ -5,23 +5,24 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Matrika Website Admin</title>
+
 <style>
 body {
   font-family: Arial, sans-serif;
   background: #f2f4f8;
   margin: 0;
-  padding: 20px;
+  padding: 15px;
 }
 .container {
-  max-width: 650px;
-  margin: 25px auto;
+  max-width: 700px;
+  margin: 20px auto;
   background: white;
-  padding: 22px;
+  padding: 20px;
   border-radius: 12px;
   box-shadow: 0 3px 12px #0002;
 }
 h2 { color: #102a43; }
-input, textarea, button {
+input, textarea, select, button {
   width: 100%;
   box-sizing: border-box;
   padding: 12px;
@@ -37,54 +38,128 @@ button {
   cursor: pointer;
 }
 .delete { background: #b42318; }
-.notice {
+.edit { background: #2563eb; }
+.card {
   background: #f2f4f8;
   padding: 13px;
   margin: 12px 0;
   border-radius: 8px;
+  overflow-wrap: anywhere;
 }
 .hidden { display: none; }
+hr { margin: 25px 0; }
 </style>
 </head>
-<body>
 
+<body>
 <div class="container">
+
 <h2>Admin Login</h2>
 
 <div id="loginBox">
-<input id="email" type="email"
-placeholder="Admin Email">
-<input id="password" type="password"
-placeholder="Password">
-<button id="loginBtn">Login</button>
-<p id="loginMessage"></p>
+  <input id="email" type="email" placeholder="Admin Email">
+  <input id="password" type="password" placeholder="Password">
+  <button id="loginBtn">Login</button>
+  <p id="loginMessage"></p>
 </div>
 
 <div id="adminBox" class="hidden">
+
 <h2>नयाँ सूचना थप्नुहोस्</h2>
 <input id="title" placeholder="सूचनाको शीर्षक">
-<textarea id="message" rows="4"
-placeholder="सूचनाको विवरण"></textarea>
+<textarea id="message" rows="4" placeholder="सूचनाको विवरण"></textarea>
 <button id="addBtn">सूचना प्रकाशित गर्नुहोस्</button>
-
-<button id="logoutBtn">Logout</button>
 
 <h2>प्रकाशित सूचनाहरू</h2>
 <div id="noticeList">Loading...</div>
+
+<hr>
+
+<h2>📸 फोटो अपलोड गर्नुहोस्</h2>
+<input type="file" id="photoFile" accept="image/*">
+<input type="text" id="photoTitle" placeholder="फोटोको शीर्षक">
+
+<select id="photoCategory">
+  <option value="personal">व्यक्तिगत फोटो</option>
+  <option value="school">विद्यालयका कार्यक्रम</option>
+  <option value="teaching">गणित शिक्षण</option>
+  <option value="tour">शैक्षिक भ्रमण</option>
+</select>
+
+<button id="uploadPhotoBtn">फोटो अपलोड गर्नुहोस्</button>
+
+<h2>🗑️ अपलोड गरिएका फोटोहरू</h2>
+<div id="photoList">फोटोहरू लोड हुँदैछन्...</div>
+
+<hr>
+
+<h2>📚 गणित अध्ययन सामग्री व्यवस्थापन</h2>
+
+<label>कक्षा छान्नुहोस्</label>
+<select id="materialClass">
+  <option value="8">कक्षा ८</option>
+  <option value="9">कक्षा ९</option>
+  <option value="10">कक्षा १०</option>
+</select>
+
+<label>Chapter छान्नुहोस्</label>
+<select id="materialChapter">
+  <option value="1">Chapter 1</option>
+  <option value="2">Chapter 2</option>
+  <option value="3">Chapter 3</option>
+  <option value="4">Chapter 4</option>
+  <option value="5">Chapter 5</option>
+  <option value="6">Chapter 6</option>
+  <option value="7">Chapter 7</option>
+  <option value="8">Chapter 8</option>
+</select>
+
+<input type="text" id="materialTitle" placeholder="सामग्रीको शीर्षक">
+
+<label>सामग्रीको प्रकार</label>
+<select id="materialType">
+  <option value="Notes">Notes</option>
+  <option value="Formula">Formula</option>
+  <option value="PDF">PDF</option>
+  <option value="Video">Video</option>
+  <option value="Solution">Exercise Solution</option>
+  <option value="SEE">SEE Questions</option>
+</select>
+
+<input type="url" id="materialURL" placeholder="PDF वा Video को Link">
+
+<button id="addLearningMaterial">सामग्री थप्नुहोस्</button>
+
+<h2>📋 थपिएका सामग्रीहरू</h2>
+<div id="learningMaterialList">सामग्रीहरू लोड हुँदैछन्...</div>
+
+<hr>
+<button id="logoutBtn" class="delete">Logout</button>
+
 </div>
 </div>
 
 <script type="module">
+
 import { initializeApp } from
 "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
 
 import {
-  getAuth, signInWithEmailAndPassword,
-  onAuthStateChanged, signOut
+  getAuth,
+  signInWithEmailAndPassword,
+  onAuthStateChanged,
+  signOut
 } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
 
 import {
-  onSnapshot, deleteDoc, doc, serverTimestamp, updateDoc
+  getFirestore,
+  collection,
+  addDoc,
+  onSnapshot,
+  deleteDoc,
+  doc,
+  serverTimestamp,
+  updateDoc
 } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
 
 const firebaseConfig = {
@@ -104,44 +179,9 @@ const db = getFirestore(app);
 const loginBox = document.getElementById("loginBox");
 const adminBox = document.getElementById("adminBox");
 const loginMessage = document.getElementById("loginMessage");
-const noticeList = document.getElementById("noticeList");
 
-const photoList = document.getElementById("photoList");
-onSnapshot(collection(db, "gallery"), (snapshot) => {
-  photoList.replaceChildren();
+// LOGIN
 
-  if (snapshot.empty) {
-    photoList.textContent = "अहिलेसम्म फोटो अपलोड भएको छैन।";
-    return;
-  }
-
-  snapshot.forEach((item) => {
-    const data = item.data();
-
-    const card = document.createElement("div");
-    card.style.cssText = "background:#f2f4f8;padding:12px;margin:12px 0;border-radius:8px;";
-
-    const img = document.createElement("img");
-    img.src = data.imageUrl || "";
-    img.style.cssText = "width:100%;max-height:180px;object-fit:cover;";
-
-    const heading = document.createElement("h3");
-    heading.textContent = data.title || "मेरो फोटो";
-
-    const del = document.createElement("button");
-    del.textContent = "यो फोटो हटाउनुहोस्";
-
-    del.onclick = async () => {
-      if (confirm("यो फोटो Gallery बाट हटाउने हो?")) {
-        await deleteDoc(doc(db, "gallery", item.id));
-        alert("फोटो Gallery बाट हटाइयो।");
-      }
-    };
-
-    card.append(img, heading, del);
-    photoList.appendChild(card);
-  });
-});
 document.getElementById("loginBtn").onclick = async () => {
   try {
     await signInWithEmailAndPassword(
@@ -167,6 +207,8 @@ onAuthStateChanged(auth, user => {
 
 document.getElementById("logoutBtn").onclick = () => signOut(auth);
 
+// NOTICE ADD
+
 document.getElementById("addBtn").onclick = async () => {
   const title = document.getElementById("title").value.trim();
   const message = document.getElementById("message").value.trim();
@@ -187,11 +229,14 @@ document.getElementById("addBtn").onclick = async () => {
     document.getElementById("message").value = "";
     alert("सूचना सफलतापूर्वक प्रकाशित भयो।");
   } catch (error) {
-    alert("सूचना प्रकाशित भएन। Database Rules जाँच्नुहोस्।");
+    alert("सूचना प्रकाशित भएन: " + error.message);
   }
 };
 
+// NOTICE LIST
+
 onSnapshot(collection(db, "notices"), snapshot => {
+  const noticeList = document.getElementById("noticeList");
   noticeList.replaceChildren();
 
   if (snapshot.empty) {
@@ -199,16 +244,10 @@ onSnapshot(collection(db, "notices"), snapshot => {
     return;
   }
 
-  const docs = snapshot.docs.slice().sort((a, b) => {
-    const ta = a.data().createdAt?.toMillis?.() || 0;
-    const tb = b.data().createdAt?.toMillis?.() || 0;
-    return tb - ta;
-  });
-
-  docs.forEach(item => {
+  snapshot.forEach(item => {
     const data = item.data();
     const card = document.createElement("div");
-    card.className = "notice";
+    card.className = "card";
 
     const heading = document.createElement("h3");
     heading.textContent = data.title || "सूचना";
@@ -225,7 +264,7 @@ onSnapshot(collection(db, "notices"), snapshot => {
         try {
           await deleteDoc(doc(db, "notices", item.id));
         } catch (error) {
-          alert("सूचना हटाउन सकिएन।");
+          alert("सूचना हटाउन सकिएन: " + error.message);
         }
       }
     };
@@ -234,156 +273,13 @@ onSnapshot(collection(db, "notices"), snapshot => {
     noticeList.appendChild(card);
   });
 }, error => {
-  noticeList.textContent = "सूचना लोड हुन सकेन।";
+  document.getElementById("noticeList").textContent =
+    "सूचना लोड हुन सकेन: " + error.message;
 });
-// गणित सामग्री थप्ने सुविधा
-document.getElementById("addLearningMaterial").onclick = async () => {
-  const className = document.getElementById("materialClass").value;
-  const title = document.getElementById("materialTitle").value.trim();
-  const type = document.getElementById("materialType").value;
-  const chapter = document.getElementById("materialChapter").value;
-  await addDoc(collection(db, "learningMaterials"), {
-  const url = document.getElementById("materialURL").value.trim();
 
-  if (!title || !url) {
-    alert("शीर्षक र Link भर्नुहोस्।");
-    return;
-  }
+// PHOTO UPLOAD
 
-  try {
-    await addDoc(collection(db, "learningMaterials"), {
-      className,
-      title,
-      type,
-      url,
-      chapter,
-      createdAt: serverTimestamp()
-    });
-
-    document.getElementById("materialTitle").value = "";
-    document.getElementById("materialURL").value = "";
-    alert("गणित सामग्री सफलतापूर्वक थपियो।");
-  } catch (error) {
-    alert("सामग्री थप्न सकिएन: " + error.message);
-  }
-};
-  // गणित सामग्रीको सूची र हटाउने सुविधा
-const learningMaterialList = document.getElementById("learningMaterialList");
-
-onSnapshot(collection(db, "learningMaterials"), (snapshot) => {
-  learningMaterialList.replaceChildren();
-
-  if (snapshot.empty) {
-    learningMaterialList.textContent = "अहिलेसम्म सामग्री थपिएको छैन।";
-    return;
-  }
-
-  snapshot.forEach((item) => {
-    const data = item.data();
-
-    const card = document.createElement("div");
-    card.style.cssText = "background:#f2f4f8;padding:12px;margin:12px 0;border-radius:8px;";
-
-    const heading = document.createElement("h3");
-    heading.textContent = "कक्षा " + data.className + " - " + data.title;
-
-    const detail = document.createElement("p");
-    detail.textContent = "Chapter " + data.chapter + " | प्रकार: " + data.type;
-
-    const link = document.createElement("a");
-    link.href = data.url;
-    link.target = "_blank";
-    link.rel = "noopener noreferrer";
-    link.textContent = "सामग्री खोल्नुहोस्";
-const edit = document.createElement("button");
-edit.textContent = "✏️ सामग्री सम्पादन गर्नुहोस्";
-edit.style.cssText = "background:#2563eb;color:white;padding:10px;border:0;border-radius:6px;margin-right:8px;";
-
-edit.onclick = async () => {
-  const newTitle = prompt("नयाँ शीर्षक लेख्नुहोस्:", data.title);
-  if (newTitle === null) return;
-
-  const newUrl = prompt("नयाँ PDF वा सामग्री Link राख्नुहोस्:", data.url);
-  if (newUrl === null) return;
-
-  const newClass = prompt("कक्षा नम्बर लेख्नुहोस् (8, 9 वा 10):", data.className);
-  if (newClass === null) return;
-
-  if (!newTitle.trim() || !newUrl.trim() || !["8", "9", "10"].includes(newClass.trim())) {
-    alert("शीर्षक, Link र सही कक्षा नम्बर राख्नुहोस्।");
-    return;
-  }
-
-  try {
-    await updateDoc(doc(db, "learningMaterials", item.id), {
-      title: newTitle.trim(),
-      url: newUrl.trim(),
-      className: newClass.trim()
-    });
-    alert("सामग्री सफलतापूर्वक सच्याइयो।");
-  } catch (error) {
-    alert("सच्याउन सकिएन: " + error.message);
-  }
-};
-    const del = document.createElement("button");
-    del.textContent = "🗑️ सामग्री हटाउनुहोस्";
-    del.style.cssText = "background:#dc2626;color:white;padding:10px;border:0;border-radius:6px;margin-top:10px;";
-
-    del.onclick = async () => {
-      if (confirm("यो सामग्री हटाउने हो?")) {
-        try {
-          await deleteDoc(doc(db, "learningMaterials", item.id));
-          alert("सामग्री हटाइयो।");
-        } catch (error) {
-          alert("हटाउन सकिएन: " + error.message);
-        }
-      }
-    };
-
-    card.append(heading, detail, link, document.createElement("br"), del);
-    learningMaterialList.appendChild(card);
-  });
-});
-</script>
-
-<h2>📸 फोटो अपलोड गर्नुहोस्</h2>
-
-<input type="file" id="photoFile" accept="image/*">
-
-<br><br>
-
-<input type="text" id="photoTitle" placeholder="फोटोको शीर्षक">
-
-<br><br>
-
-<select id="photoCategory">
-  <option value="personal">व्यक्तिगत फोटो</option>
-  <option value="school">विद्यालयका कार्यक्रम</option>
-  <option value="teaching">गणित शिक्षण</option>
-  <option value="tour">शैक्षिक भ्रमण</option>
-</select>
-
-<br><br>
-
-<button onclick="uploadPhoto()">फोटो अपलोड गर्नुहोस्</button>
-  
-
-<h2>🗑️ अपलोड गरिएका फोटोहरू</h2>
-<div id="photoList">फोटोहरू लोड हुँदैछन्...</div>
-
-<script type="module">
-import { getApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
-
-import {
-  getFirestore,
-  collection,
-  addDoc,
-  serverTimestamp
-} from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
-
-const db = getFirestore(getApp());
-
-window.uploadPhoto = async function() {
+document.getElementById("uploadPhotoBtn").onclick = async () => {
   const file = document.getElementById("photoFile").files[0];
   const title = document.getElementById("photoTitle").value.trim();
   const category = document.getElementById("photoCategory").value;
@@ -410,69 +306,209 @@ window.uploadPhoto = async function() {
     }
 
     await addDoc(collection(db, "gallery"), {
-      title: title,
+      title,
       description: "",
-      category: category,
+      category,
       imageUrl: result.secure_url,
       createdAt: serverTimestamp()
     });
 
-    alert("फोटो सफलतापूर्वक अपलोड भयो र सुरक्षित भयो!");
+    alert("फोटो सफलतापूर्वक अपलोड भयो!");
     document.getElementById("photoFile").value = "";
     document.getElementById("photoTitle").value = "";
 
   } catch (error) {
-    alert("समस्या आयो: " + error.message);
+    alert("फोटो अपलोड हुन सकेन: " + error.message);
   }
 };
+
+// PHOTO LIST
+
+onSnapshot(collection(db, "gallery"), snapshot => {
+  const photoList = document.getElementById("photoList");
+  photoList.replaceChildren();
+
+  if (snapshot.empty) {
+    photoList.textContent = "अहिलेसम्म फोटो अपलोड भएको छैन।";
+    return;
+  }
+
+  snapshot.forEach(item => {
+    const data = item.data();
+    const card = document.createElement("div");
+    card.className = "card";
+
+    const img = document.createElement("img");
+    img.src = data.imageUrl || "";
+    img.alt = data.title || "फोटो";
+    img.style.cssText = "width:100%;max-height:200px;object-fit:cover;";
+
+    const heading = document.createElement("h3");
+    heading.textContent = data.title || "मेरो फोटो";
+
+    const del = document.createElement("button");
+    del.className = "delete";
+    del.textContent = "यो फोटो हटाउनुहोस्";
+
+    del.onclick = async () => {
+      if (confirm("यो फोटो Gallery बाट हटाउने हो?")) {
+        try {
+          await deleteDoc(doc(db, "gallery", item.id));
+          alert("फोटो हटाइयो।");
+        } catch (error) {
+          alert("फोटो हटाउन सकिएन: " + error.message);
+        }
+      }
+    };
+
+    card.append(img, heading, del);
+    photoList.appendChild(card);
+  });
+});
+
+// ADD LEARNING MATERIAL
+
+document.getElementById("addLearningMaterial").onclick = async () => {
+
+  const className = document.getElementById("materialClass").value;
+  const title = document.getElementById("materialTitle").value.trim();
+  const type = document.getElementById("materialType").value;
+  const chapter = document.getElementById("materialChapter").value;
+  const url = document.getElementById("materialURL").value.trim();
+
+  if (!title || !url) {
+    alert("शीर्षक र Link भर्नुहोस्।");
+    return;
+  }
+
+  try {
+    await addDoc(collection(db, "learningMaterials"), {
+      className,
+      title,
+      type,
+      url,
+      chapter,
+      createdAt: serverTimestamp()
+    });
+
+    document.getElementById("materialTitle").value = "";
+    document.getElementById("materialURL").value = "";
+
+    alert("गणित सामग्री सफलतापूर्वक थपियो।");
+
+  } catch (error) {
+    alert("सामग्री थप्न सकिएन: " + error.message);
+  }
+};
+
+// LEARNING MATERIAL LIST, EDIT AND DELETE
+
+onSnapshot(collection(db, "learningMaterials"), snapshot => {
+
+  const learningMaterialList =
+    document.getElementById("learningMaterialList");
+
+  learningMaterialList.replaceChildren();
+
+  if (snapshot.empty) {
+    learningMaterialList.textContent =
+      "अहिलेसम्म सामग्री थपिएको छैन।";
+    return;
+  }
+
+  snapshot.forEach(item => {
+
+    const data = item.data();
+    const card = document.createElement("div");
+    card.className = "card";
+
+    const heading = document.createElement("h3");
+    heading.textContent =
+      "कक्षा " + data.className + " - " + data.title;
+
+    const detail = document.createElement("p");
+    detail.textContent =
+      "Chapter " + data.chapter + " | प्रकार: " + data.type;
+
+    const link = document.createElement("a");
+    link.href = data.url;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    link.textContent = "सामग्री खोल्नुहोस्";
+
+    const edit = document.createElement("button");
+    edit.className = "edit";
+    edit.textContent = "✏️ सामग्री सम्पादन गर्नुहोस्";
+
+    edit.onclick = async () => {
+
+      const newTitle = prompt("नयाँ शीर्षक लेख्नुहोस्:", data.title);
+      if (newTitle === null) return;
+
+      const newUrl = prompt("नयाँ PDF वा सामग्री Link राख्नुहोस्:", data.url);
+      if (newUrl === null) return;
+
+      const newClass = prompt(
+        "कक्षा नम्बर लेख्नुहोस् (8, 9 वा 10):",
+        data.className
+      );
+      if (newClass === null) return;
+
+      if (
+        !newTitle.trim() ||
+        !newUrl.trim() ||
+        !["8", "9", "10"].includes(newClass.trim())
+      ) {
+        alert("शीर्षक, Link र सही कक्षा नम्बर राख्नुहोस्।");
+        return;
+      }
+
+      try {
+        await updateDoc(doc(db, "learningMaterials", item.id), {
+          title: newTitle.trim(),
+          url: newUrl.trim(),
+          className: newClass.trim()
+        });
+
+        alert("सामग्री सफलतापूर्वक सच्याइयो।");
+
+      } catch (error) {
+        alert("सच्याउन सकिएन: " + error.message);
+      }
+    };
+
+    const del = document.createElement("button");
+    del.className = "delete";
+    del.textContent = "🗑️ सामग्री हटाउनुहोस्";
+
+    del.onclick = async () => {
+      if (confirm("यो सामग्री हटाउने हो?")) {
+        try {
+          await deleteDoc(doc(db, "learningMaterials", item.id));
+          alert("सामग्री हटाइयो।");
+        } catch (error) {
+          alert("हटाउन सकिएन: " + error.message);
+        }
+      }
+    };
+
+    card.append(
+      heading,
+      detail,
+      link,
+      document.createElement("br"),
+      edit,
+      del
+    );
+
+    learningMaterialList.appendChild(card);
+  });
+
+}, error => {
+  document.getElementById("learningMaterialList").textContent =
+    "सामग्री लोड हुन सकेन: " + error.message;
+});
+
 </script>
-  
-  <hr>
-<h2>📚 गणित अध्ययन सामग्री व्यवस्थापन</h2>
-
-<select id="materialClass">
-  <option value="8">कक्षा ८</option>
-  <option value="9">कक्षा ९</option>
-  <option value="10">कक्षा १०</option>
-</select>
-<select id="materialChapter">
-  <option value="1">Chapter 1</option>
-  <option value="2">Chapter 2</option>
-  <option value="3">Chapter 3</option>
-  <option value="4">Chapter 4</option>
-  <option value="5">Chapter 5</option>
-  <option value="6">Chapter 6</option>
-  <option value="7">Chapter 7</option>
-  <option value="8">Chapter 8</option>
-</select>
-<br><br>
-
-<input type="text" id="materialTitle"
-placeholder="सामग्रीको शीर्षक">
-
-<br><br>
-
-<select id="materialType">
-  <option value="Notes">Notes</option>
-  <option value="Formula">Formula</option>
-  <option value="PDF">PDF</option>
-  <option value="Video">Video</option>
-  <option value="Solution">Exercise Solution</option>
-  <option value="SEE">SEE Questions</option>
-</select>
-
-<br><br>
-
-<input type="url" id="materialURL"
-placeholder="PDF वा Video को Link">
-
-<br><br>
-
-<button id="addLearningMaterial">
-सामग्री थप्नुहोस्
-</button>
-
-<h2>📋 थपिएका सामग्रीहरू</h2>
-<div id="learningMaterialList"></div>
 </body>
 </html>
