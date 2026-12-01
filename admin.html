@@ -242,6 +242,7 @@ document.getElementById("addLearningMaterial").onclick = async () => {
   const title = document.getElementById("materialTitle").value.trim();
   const type = document.getElementById("materialType").value;
   const chapter = document.getElementById("materialChapter").value;
+  await addDoc(collection(db, "learningMaterials"), {
   const url = document.getElementById("materialURL").value.trim();
 
   if (!title || !url) {
@@ -255,6 +256,7 @@ document.getElementById("addLearningMaterial").onclick = async () => {
       title,
       type,
       url,
+      chapter,
       createdAt: serverTimestamp()
     });
 
